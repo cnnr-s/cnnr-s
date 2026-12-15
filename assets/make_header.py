@@ -1,68 +1,71 @@
 """Builds the light and dark profile banners (assets/header-light.svg, assets/header-dark.svg).
 
-Customise the TEXT and THEMES values below, then run:  python assets/make_header.py
+Customise the TEXT, THEMES and CURVE values below, then run:  python assets/make_header.py
 """
+import math
 from pathlib import Path
 
 # ---- Text -------------------------------------------------------------
-NAME = "connor symons"
-LINE_1 = "economist by training, analyst by trade."
-LINE_2 = "windsor, on  /  open to relocating"
+NAME = "Connor Symons"
+KICKER = "ECONOMIC ANALYSIS  ·  DATA  ·  AUTOMATION &amp; AI"
+PLACE = "Windsor, Ontario"
+CAPTION = "Fig. 1 — Curiosity, indexed (2022 = 100)"
 
-# ---- Colours ----------------------------------------------------------
+# ---- Colours: warm neutrals with one rust accent ------------------------
 THEMES = {
-    "dark": {
-        "paper": "#0d1117",   # matches GitHub's dark background
-        "grid": "#1a2129",    # graph-paper lines
-        "ink": "#e6edf3",     # name
-        "accent": "#6fd8c9",  # pixel mark + first line
-        "muted": "#7d8590",   # second line
-    },
-    "light": {
-        "paper": "#fbfaf6",
-        "grid": "#e8e6df",
-        "ink": "#1f2328",
-        "accent": "#16857a",
-        "muted": "#6e7781",
-    },
+    "light": {"paper": "#f6f2ea", "ink": "#22201c", "soft": "#8a8378",
+              "rule": "#d9d2c5", "accent": "#b5532d"},
+    "dark":  {"paper": "#171512", "ink": "#efe9dd", "soft": "#958d80",
+              "rule": "#3a352e", "accent": "#d9764b"},
 }
 
-# ---- Pixel mark (same pattern as the profile picture) ---------------------
-# 1 = filled square. Edit the grid to change the mark.
-MARK = [
-    "11011",
-    "00000",
-    "01110",
-    "10001",
-    "01110",
-]
-CELL = 22
+# ---- The little chart (decorative, not real data) ----------------------
+CURVE = [100, 103, 101, 107, 112, 109, 116, 121, 118, 127, 134, 131, 140, 149]
 
-W, H = 1200, 220
-FONT = "Consolas, 'SFMono-Regular', Menlo, 'Liberation Mono', monospace"
+W, H = 1200, 240
+SERIF = "Georgia, 'Times New Roman', serif"
+SANS = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
+CX0, CX1, CY0, CY1 = 790, 1130, 170, 62   # chart box: left, right, bottom, top
+
+
+def chart():
+    lo, hi = min(CURVE), max(CURVE)
+    step = (CX1 - CX0) / (len(CURVE) - 1)
+    pts = [(CX0 + i * step, CY0 - (v - lo) / (hi - lo) * (CY0 - CY1)) for i, v in enumerate(CURVE)]
+    length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+    return pts, length
 
 
 def build(t):
-    grid = "".join(
-        f'<line x1="{x}" y1="0" x2="{x}" y2="{H}"/>' for x in range(0, W + 1, 20)
-    ) + "".join(
-        f'<line x1="0" y1="{y}" x2="{W}" y2="{y}"/>' for y in range(0, H + 1, 20)
+    pts, length = chart()
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    ex, ey = pts[-1]
+    ticks = "".join(
+        f'<line x1="{CX0 + i * (CX1 - CX0) / 4:.1f}" y1="{CY0 + 6}" x2="{CX0 + i * (CX1 - CX0) / 4:.1f}" y2="{CY0 + 11}"/>'
+        for i in range(5)
     )
-    mx, my = 60, (H - CELL * len(MARK)) // 2
-    mark = "".join(
-        f'<rect x="{mx + c * CELL}" y="{my + r * CELL}" width="{CELL}" height="{CELL}"/>'
-        for r, row in enumerate(MARK)
-        for c, v in enumerate(row)
-        if v == "1"
-    )
-    tx = mx + CELL * 5 + 50
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Connor Symons: economist by training, analyst by trade">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Connor Symons: economic analysis, data, automation and AI">
   <rect width="{W}" height="{H}" fill="{t["paper"]}"/>
-  <g stroke="{t["grid"]}" stroke-width="1">{grid}</g>
-  <g fill="{t["accent"]}">{mark}</g>
-  <text x="{tx}" y="{my + 44}" font-family="{FONT}" font-size="46" font-weight="700" fill="{t["ink"]}">{NAME}</text>
-  <text x="{tx + 2}" y="{my + 82}" font-family="{FONT}" font-size="20" fill="{t["accent"]}">{LINE_1}</text>
-  <text x="{tx + 2}" y="{my + 108}" font-family="{FONT}" font-size="16" fill="{t["muted"]}">{LINE_2}</text>
+
+  <text x="72" y="82" font-family="{SANS}" font-size="13" letter-spacing="2.6" fill="{t["accent"]}">{KICKER}</text>
+  <text x="68" y="146" font-family="{SERIF}" font-size="60" fill="{t["ink"]}">{NAME}</text>
+  <line x1="72" y1="170" x2="132" y2="170" stroke="{t["accent"]}" stroke-width="2"/>
+  <text x="72" y="198" font-family="{SERIF}" font-style="italic" font-size="18" fill="{t["soft"]}">{PLACE}</text>
+
+  <g stroke="{t["rule"]}" stroke-width="1">
+    <line x1="{CX0}" y1="{CY0 + 6}" x2="{CX1}" y2="{CY0 + 6}"/>
+    <line x1="{CX0}" y1="{CY1 + 22}" x2="{CX1}" y2="{CY1 + 22}" stroke-dasharray="2 4"/>
+    {ticks}
+  </g>
+  <polyline points="{line}" fill="none" stroke="{t["ink"]}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"
+            stroke-dasharray="{length:.0f}" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" from="{length:.0f}" to="0" dur="2.6s" begin="0.3s" fill="freeze"
+             calcMode="spline" keySplines="0.3 0 0.2 1" keyTimes="0;1"/>
+  </polyline>
+  <circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="{t["accent"]}">
+    <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.9;1" dur="2.9s" fill="freeze"/>
+  </circle>
+  <text x="{CX0}" y="{CY0 + 36}" font-family="{SERIF}" font-style="italic" font-size="14" fill="{t["soft"]}">{CAPTION}</text>
 </svg>
 '''
 
