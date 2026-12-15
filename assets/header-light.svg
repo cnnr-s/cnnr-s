@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Connor Symons: economic analysis, data analysis, automation and AI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3fbf9"/><stop offset="1" stop-color="#e3f5f1"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11897a" stop-opacity="0.28"/><stop offset="1" stop-color="#11897a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="258" rx="18" fill="url(#bg)" stroke="#c5e6df" stroke-width="2"/>
+  <rect x="64" y="70" width="6" height="120" rx="3" fill="#11897a"/>
+  <text x="96" y="122" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#0f2a2c">Connor Symons</text>
+  <text x="98" y="160" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#11897a">Economic Analysis  ·  Data Analysis  ·  Automation &amp; AI</text>
+  <text x="98" y="190" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" fill="#557370">Economics grad  ·  Data Analyst  ·  Windsor, ON  ·  Open to relocating</text>
+  <line x1="760" y1="60" x2="1140" y2="60" stroke="#cfe8e2" stroke-width="1"/><line x1="760" y1="107" x2="1140" y2="107" stroke="#cfe8e2" stroke-width="1"/><line x1="760" y1="153" x2="1140" y2="153" stroke="#cfe8e2" stroke-width="1"/><line x1="760" y1="200" x2="1140" y2="200" stroke="#cfe8e2" stroke-width="1"/>
+  <polygon points="760,200 760.0,200.0 791.7,184.4 823.3,192.2 855.0,163.7 886.7,171.5 918.3,148.1 950.0,155.9 981.7,127.4 1013.3,135.2 1045.0,106.7 1076.7,114.4 1108.3,80.7 1140.0,60.0 1140,200" fill="url(#fade)"/>
+  <polyline points="760.0,200.0 791.7,184.4 823.3,192.2 855.0,163.7 886.7,171.5 918.3,148.1 950.0,155.9 981.7,127.4 1013.3,135.2 1045.0,106.7 1076.7,114.4 1108.3,80.7 1140.0,60.0" fill="none" stroke="#11897a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="760.0" cy="200.0" r="3.5" fill="#f3fbf9" stroke="#11897a" stroke-width="2"/><circle cx="855.0" cy="163.7" r="3.5" fill="#f3fbf9" stroke="#11897a" stroke-width="2"/><circle cx="950.0" cy="155.9" r="3.5" fill="#f3fbf9" stroke="#11897a" stroke-width="2"/><circle cx="1045.0" cy="106.7" r="3.5" fill="#f3fbf9" stroke="#11897a" stroke-width="2"/><circle cx="1140.0" cy="60.0" r="3.5" fill="#f3fbf9" stroke="#11897a" stroke-width="2"/>
+  <circle cx="1140.0" cy="60.0" r="6" fill="#11897a"/>
+</svg>
