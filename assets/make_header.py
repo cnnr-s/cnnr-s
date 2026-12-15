@@ -1,75 +1,68 @@
-"""Builds the light and dark profile header banners (assets/header-*.svg).
+"""Builds the light and dark profile banners (assets/header-light.svg, assets/header-dark.svg).
 
-To customise: edit NAME / TAGLINE / SUBLINE or the colours in THEMES,
-then run:  python assets/make_header.py
+Customise the TEXT and THEMES values below, then run:  python assets/make_header.py
 """
 from pathlib import Path
 
-NAME = "Connor Symons"
-TAGLINE = "Economic Analysis  ·  Data Analysis  ·  Automation &amp; AI"
-SUBLINE = "Economics grad  ·  Data Analyst  ·  Windsor, ON  ·  Open to relocating"
+# ---- Text -------------------------------------------------------------
+NAME = "connor symons"
+LINE_1 = "economist by training, analyst by trade."
+LINE_2 = "windsor, on  /  open to relocating"
 
+# ---- Colours ----------------------------------------------------------
 THEMES = {
     "dark": {
-        "bg1": "#0d1b22", "bg2": "#0f2a2c", "border": "#1f3d40",
-        "name": "#e6f4f1", "accent": "#3fd0bd", "muted": "#8fa9a6",
-        "grid": "#1d3a3c", "area": "#3fd0bd",
+        "paper": "#0d1117",   # matches GitHub's dark background
+        "grid": "#1a2129",    # graph-paper lines
+        "ink": "#e6edf3",     # name
+        "accent": "#6fd8c9",  # pixel mark + first line
+        "muted": "#7d8590",   # second line
     },
     "light": {
-        "bg1": "#f3fbf9", "bg2": "#e3f5f1", "border": "#c5e6df",
-        "name": "#0f2a2c", "accent": "#11897a", "muted": "#557370",
-        "grid": "#cfe8e2", "area": "#11897a",
+        "paper": "#fbfaf6",
+        "grid": "#e8e6df",
+        "ink": "#1f2328",
+        "accent": "#16857a",
+        "muted": "#6e7781",
     },
 }
 
-W, H = 1200, 260
-# A gently rising line chart on the right-hand side (purely decorative).
-values = [38, 44, 41, 52, 49, 58, 55, 66, 63, 74, 71, 84, 92]
-cx0, cx1, cy0, cy1 = 760, 1140, 200, 60
+# ---- Pixel mark (same pattern as the profile picture) ---------------------
+# 1 = filled square. Edit the grid to change the mark.
+MARK = [
+    "11011",
+    "00000",
+    "01110",
+    "10001",
+    "01110",
+]
+CELL = 22
 
-
-def chart_points():
-    lo, hi = min(values), max(values)
-    step = (cx1 - cx0) / (len(values) - 1)
-    return [
-        (cx0 + i * step, cy0 - (v - lo) / (hi - lo) * (cy0 - cy1))
-        for i, v in enumerate(values)
-    ]
+W, H = 1200, 220
+FONT = "Consolas, 'SFMono-Regular', Menlo, 'Liberation Mono', monospace"
 
 
 def build(t):
-    pts = chart_points()
-    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    area = f"{cx0},{cy0} " + line + f" {cx1},{cy0}"
     grid = "".join(
-        f'<line x1="{cx0}" y1="{y}" x2="{cx1}" y2="{y}" stroke="{t["grid"]}" stroke-width="1"/>'
-        for y in (60, 107, 153, 200)
+        f'<line x1="{x}" y1="0" x2="{x}" y2="{H}"/>' for x in range(0, W + 1, 20)
+    ) + "".join(
+        f'<line x1="0" y1="{y}" x2="{W}" y2="{y}"/>' for y in range(0, H + 1, 20)
     )
-    dots = "".join(
-        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{t["bg1"]}" stroke="{t["accent"]}" stroke-width="2"/>'
-        for x, y in pts[::3]
+    mx, my = 60, (H - CELL * len(MARK)) // 2
+    mark = "".join(
+        f'<rect x="{mx + c * CELL}" y="{my + r * CELL}" width="{CELL}" height="{CELL}"/>'
+        for r, row in enumerate(MARK)
+        for c, v in enumerate(row)
+        if v == "1"
     )
-    lx, ly = pts[-1]
-    font = "'Segoe UI', -apple-system, Helvetica, Arial, sans-serif"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{NAME}: economic analysis, data analysis, automation and AI">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="{t["bg1"]}"/><stop offset="1" stop-color="{t["bg2"]}"/>
-    </linearGradient>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="{t["area"]}" stop-opacity="0.28"/><stop offset="1" stop-color="{t["area"]}" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="url(#bg)" stroke="{t["border"]}" stroke-width="2"/>
-  <rect x="64" y="70" width="6" height="120" rx="3" fill="{t["accent"]}"/>
-  <text x="96" y="122" font-family="{font}" font-size="52" font-weight="700" fill="{t["name"]}">{NAME}</text>
-  <text x="98" y="160" font-family="{font}" font-size="22" font-weight="600" fill="{t["accent"]}">{TAGLINE}</text>
-  <text x="98" y="190" font-family="{font}" font-size="16" fill="{t["muted"]}">{SUBLINE}</text>
-  {grid}
-  <polygon points="{area}" fill="url(#fade)"/>
-  <polyline points="{line}" fill="none" stroke="{t["accent"]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-  {dots}
-  <circle cx="{lx:.1f}" cy="{ly:.1f}" r="6" fill="{t["accent"]}"/>
+    tx = mx + CELL * 5 + 50
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Connor Symons: economist by training, analyst by trade">
+  <rect width="{W}" height="{H}" fill="{t["paper"]}"/>
+  <g stroke="{t["grid"]}" stroke-width="1">{grid}</g>
+  <g fill="{t["accent"]}">{mark}</g>
+  <text x="{tx}" y="{my + 44}" font-family="{FONT}" font-size="46" font-weight="700" fill="{t["ink"]}">{NAME}</text>
+  <text x="{tx + 2}" y="{my + 82}" font-family="{FONT}" font-size="20" fill="{t["accent"]}">{LINE_1}</text>
+  <text x="{tx + 2}" y="{my + 108}" font-family="{FONT}" font-size="16" fill="{t["muted"]}">{LINE_2}</text>
 </svg>
 '''
 
