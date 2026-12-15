@@ -12,9 +12,9 @@
   <dd>Entry-level roles in economic analysis and data analysis / science</dd>
   <dt>Education</dt>
   <dd>B.Sc. Economics, minor in Business Administration, University of Windsor</dd>
-  <dt>Career goals</dt>
+  <dt>Possible Long Term Career Plans</dt>
   <dd>Economic consulting · Data science · Senior economist</dd>
-  <dt>Next up</dt>
+  <dt>Future Plans</dt>
   <dd>A master's in economics or data science, plus Microsoft PL-300 (Power BI Data Analyst), Google Advanced Data Analytics, and econometrics &amp; time series in R</dd>
 </dl>
 
@@ -37,4 +37,4 @@
 
 ## Curious about my work?
 
-I'm a Data Analyst at Baker Tilly Canada, building AI agents, automated workflows and data pipelines for teams across the firm. My [**work portfolio**](https://github.com/cnnr-s/work-portfolio) has short briefings on each: the problem, the approach, the tools and the impact.
+I'm currently an AI &amp; Automation Analyst at Baker Tilly Canada, building AI agents, automated workflows and data pipelines for teams across the firm. My [**work portfolio**](https://github.com/cnnr-s/work-portfolio) has short briefings on each: the problem, the approach, the tools and the impact.
