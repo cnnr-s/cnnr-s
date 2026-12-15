@@ -3,21 +3,18 @@
   <img src="assets/header-light.svg" alt="Connor Symons: economic analysis, data, automation and AI" width="100%">
 </picture>
 
-Economics grad turning messy data into clear answers. Looking for entry-level roles in **economic analysis, data analysis / science, and automation & AI**.
+Hi, I'm Connor, an economics grad who likes turning messy data into clear answers.
 
 ## About me
 
-```python
-connor = {
-    "role":          "Data Analyst @ Baker Tilly Canada",
-    "building":      ["AI agents", "automated workflows", "data pipelines"],
-    "education":     "B.Sc. Economics, minor in Business Administration (UWindsor)",
-    "based_in":      "Windsor, ON",          # open to relocating
-    "looking_for":   ["economic analysis", "data analysis / science", "automation & AI"],
-    "long_term":     "work that helps people and has a wide reach",
-    "off_the_clock": "football (soccer)",
-}
-```
+<table>
+  <tr><td width="22%"><b>Looking for</b></td><td>Entry-level roles in economic analysis, data analysis / science, or automation &amp; AI. Open to relocating.</td></tr>
+  <tr><td><b>Toolkit</b></td><td>Python (pandas) · R · SQL (MySQL) · Power BI &amp; DAX · Copilot Studio · Power Automate · Git</td></tr>
+  <tr><td><b>Now</b></td><td>Data Analyst at Baker Tilly Canada, building AI agents, automated workflows and data pipelines for teams across the firm.</td></tr>
+  <tr><td><b>Studied</b></td><td>B.Sc. Economics, minor in Business Administration, University of Windsor</td></tr>
+  <tr><td><b>Based in</b></td><td>Windsor, Ontario</td></tr>
+  <tr><td><b>Off the clock</b></td><td>Football (soccer)</td></tr>
+</table>
 
 ## What I work on
 
