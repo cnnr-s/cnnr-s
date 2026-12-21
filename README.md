@@ -12,7 +12,7 @@
   <dd>Entry-level roles in economic analysis and data analysis / science</dd>
   <dt>Education</dt>
   <dd>B.Sc. Economics, minor in Business Administration, University of Windsor</dd>
-  <dt>Possible Long Term Career Plans</dt>
+  <dt>Long Term Career Interests</dt>
   <dd>Economic consulting · Data science · Senior economist</dd>
   <dt>Future Plans</dt>
   <dd>A master's in economics or data science, plus Microsoft PL-300 (Power BI Data Analyst), Google Advanced Data Analytics, and econometrics &amp; time series in R</dd>
